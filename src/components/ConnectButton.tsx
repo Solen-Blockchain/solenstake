@@ -27,7 +27,7 @@ export function ConnectButton({
   if (account) {
     const short = `${account.slice(0, 6)}…${account.slice(-4)}`;
     return (
-      <div className="rounded-md bg-zinc-900 px-4 py-2 text-sm text-zinc-300">
+      <div className="rounded-md bg-bg-card px-4 py-2 text-sm text-ink-dim">
         {short}
       </div>
     );
@@ -50,7 +50,7 @@ export function ConnectButton({
             setBusy(false);
           }
         }}
-        className="rounded-md bg-solen-500 px-4 py-2 text-sm font-medium text-white hover:bg-solen-400 disabled:opacity-50"
+        className="rounded-md bg-solen-500 px-4 py-2 text-sm font-medium text-bg hover:bg-solen-400 disabled:opacity-50"
       >
         {busy ? "Connecting…" : "Connect wallet"}
       </button>

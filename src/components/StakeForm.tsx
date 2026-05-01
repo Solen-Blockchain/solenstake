@@ -106,7 +106,7 @@ export function StakeForm({
     !submitting;
 
   return (
-    <div className="space-y-4 rounded-xl bg-zinc-900 p-6">
+    <div className="space-y-4 rounded-xl bg-bg-card p-6">
       {paused && (
         <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-200">
           Deposits are paused. Existing balances and SRC-20 transfers are
@@ -115,7 +115,7 @@ export function StakeForm({
       )}
 
       <div>
-        <label className="mb-1 block text-xs uppercase tracking-wider text-zinc-400">
+        <label className="mb-1 block text-xs uppercase tracking-wider text-ink-dim">
           Amount (SOLEN)
         </label>
         <input
@@ -125,21 +125,21 @@ export function StakeForm({
           onChange={(e) => setAmount(e.target.value)}
           placeholder="0.00"
           disabled={paused || submitting}
-          className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-lg tabular-nums focus:border-solen-500 focus:outline-none disabled:opacity-50"
+          className="w-full rounded-md border border-ink-mute/40 bg-bg px-3 py-2 text-lg tabular-nums focus:border-solen-500 focus:outline-none disabled:opacity-50"
         />
         {parseError && (
           <span className="mt-1 block text-xs text-red-400">{parseError}</span>
         )}
       </div>
 
-      <div className="space-y-1 rounded-md bg-zinc-950/50 p-3 text-sm tabular-nums">
-        <div className="flex justify-between text-zinc-400">
+      <div className="space-y-1 rounded-md bg-bg/50 p-3 text-sm tabular-nums">
+        <div className="flex justify-between text-ink-dim">
           <span>You'll receive</span>
-          <span className="text-zinc-100">
+          <span className="text-ink">
             {formatBaseUnits(mintPreview)} stSOLEN
           </span>
         </div>
-        <div className="flex justify-between text-zinc-400">
+        <div className="flex justify-between text-ink-dim">
           <span>Rate</span>
           <span>{ratioLine}</span>
         </div>
@@ -149,7 +149,7 @@ export function StakeForm({
         type="button"
         onClick={onSubmit}
         disabled={!canSubmit}
-        className="w-full rounded-md bg-solen-500 py-3 text-sm font-medium text-white transition hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-md bg-solen-500 py-3 text-sm font-medium text-bg transition hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting
           ? "Submitting…"

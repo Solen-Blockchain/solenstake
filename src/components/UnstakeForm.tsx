@@ -135,7 +135,7 @@ export function UnstakeForm({
   }
 
   return (
-    <div className="space-y-4 rounded-xl bg-zinc-900 p-6">
+    <div className="space-y-4 rounded-xl bg-bg-card p-6">
       {paused && (
         <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-200">
           Withdrawal requests are paused. Existing claims and SRC-20 transfers
@@ -145,7 +145,7 @@ export function UnstakeForm({
 
       <div className="flex items-end justify-between gap-2">
         <div className="flex-1">
-          <label className="mb-1 block text-xs uppercase tracking-wider text-zinc-400">
+          <label className="mb-1 block text-xs uppercase tracking-wider text-ink-dim">
             Amount (stSOLEN)
           </label>
           <input
@@ -155,14 +155,14 @@ export function UnstakeForm({
             onChange={(e) => setAmount(e.target.value)}
             placeholder="0.00"
             disabled={paused || submitting || !account}
-            className="w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2 text-lg tabular-nums focus:border-solen-500 focus:outline-none disabled:opacity-50"
+            className="w-full rounded-md border border-ink-mute/40 bg-bg px-3 py-2 text-lg tabular-nums focus:border-solen-500 focus:outline-none disabled:opacity-50"
           />
         </div>
         <button
           type="button"
           onClick={setMax}
           disabled={!account || stsolenBal === null}
-          className="rounded-md bg-zinc-800 px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-700 disabled:opacity-50"
+          className="rounded-md bg-bg-section px-3 py-2 text-xs font-medium text-ink hover:bg-bg-section/80 disabled:opacity-50"
         >
           Max
         </button>
@@ -176,10 +176,10 @@ export function UnstakeForm({
         </span>
       )}
 
-      <div className="space-y-1 rounded-md bg-zinc-950/50 p-3 text-sm tabular-nums">
-        <div className="flex justify-between text-zinc-400">
+      <div className="space-y-1 rounded-md bg-bg/50 p-3 text-sm tabular-nums">
+        <div className="flex justify-between text-ink-dim">
           <span>Available</span>
-          <span className="text-zinc-100">
+          <span className="text-ink">
             {stsolenBal !== null
               ? `${formatBaseUnits(stsolenBal)} stSOLEN`
               : account
@@ -187,22 +187,22 @@ export function UnstakeForm({
                 : "connect wallet"}
           </span>
         </div>
-        <div className="flex justify-between text-zinc-400">
+        <div className="flex justify-between text-ink-dim">
           <span>You'll receive</span>
-          <span className="text-zinc-100">
+          <span className="text-ink">
             {formatBaseUnits(owedPreview)} SOLEN
           </span>
         </div>
-        <div className="flex justify-between text-zinc-400">
+        <div className="flex justify-between text-ink-dim">
           <span>Eligible at epoch</span>
-          <span className="text-zinc-100">
+          <span className="text-ink">
             {eligibleEpoch !== null ? eligibleEpoch.toString() : "—"} (~
             {minutesToWait.toFixed(0)} min)
           </span>
         </div>
       </div>
 
-      <div className="rounded-md border border-zinc-700/50 bg-zinc-950/30 px-3 py-2 text-xs text-zinc-400">
+      <div className="rounded-md border border-ink-mute/30 bg-bg/30 px-3 py-2 text-xs text-ink-dim">
         Once submitted, your stSOLEN is burned immediately and the SOLEN owed
         is locked at today's rate. After the unbonding window, claim it from
         the Claims tab.
@@ -212,7 +212,7 @@ export function UnstakeForm({
         type="button"
         onClick={onSubmit}
         disabled={!canSubmit}
-        className="w-full rounded-md bg-solen-500 py-3 text-sm font-medium text-white transition hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-md bg-solen-500 py-3 text-sm font-medium text-bg transition hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting
           ? "Submitting…"

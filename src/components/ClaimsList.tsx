@@ -36,12 +36,12 @@ function ClaimRow({ entry, currentEpoch, busy, onClaim }: RowProps) {
   const minutesLeft = Number(secondsLeft) / 60;
 
   return (
-    <li className="flex items-center justify-between rounded-md bg-zinc-950/50 px-3 py-3 tabular-nums">
+    <li className="flex items-center justify-between rounded-md bg-bg/50 px-3 py-3 tabular-nums">
       <div className="space-y-0.5">
-        <div className="text-sm text-zinc-100">
+        <div className="text-sm text-ink">
           {formatBaseUnits(entry.solenOwed)} SOLEN
         </div>
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-ink-mute">
           seq {entry.seq.toString()} · requested at epoch{" "}
           {entry.requestedEpoch.toString()}
         </div>
@@ -52,7 +52,7 @@ function ClaimRow({ entry, currentEpoch, busy, onClaim }: RowProps) {
             Ready
           </span>
         ) : (
-          <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs text-zinc-400">
+          <span className="rounded-full bg-bg-section px-2 py-0.5 text-xs text-ink-dim">
             Unbonding · ~{minutesLeft.toFixed(0)} min
           </span>
         )}
@@ -60,7 +60,7 @@ function ClaimRow({ entry, currentEpoch, busy, onClaim }: RowProps) {
           type="button"
           disabled={!ready || busy}
           onClick={() => onClaim(entry.seq)}
-          className="rounded-md bg-solen-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-md bg-solen-500 px-3 py-1.5 text-xs font-medium text-bg hover:bg-solen-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Claim
         </button>
@@ -139,7 +139,7 @@ export function ClaimsList({
 
   if (!account) {
     return (
-      <div className="rounded-xl bg-zinc-900 p-6 text-sm text-zinc-400">
+      <div className="rounded-xl bg-bg-card p-6 text-sm text-ink-dim">
         Connect a wallet to view your withdrawal claims.
       </div>
     );
@@ -147,7 +147,7 @@ export function ClaimsList({
 
   if (entries === null) {
     return (
-      <div className="rounded-xl bg-zinc-900 p-6 text-sm text-zinc-400">
+      <div className="rounded-xl bg-bg-card p-6 text-sm text-ink-dim">
         Loading claims…
       </div>
     );
@@ -155,20 +155,20 @@ export function ClaimsList({
 
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl bg-zinc-900 p-6 text-sm text-zinc-400">
+      <div className="rounded-xl bg-bg-card p-6 text-sm text-ink-dim">
         No pending withdrawals. Use the Unstake tab to start one.
       </div>
     );
   }
 
   return (
-    <div className="space-y-3 rounded-xl bg-zinc-900 p-6">
+    <div className="space-y-3 rounded-xl bg-bg-card p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-medium text-zinc-200">Pending claims</h2>
+        <h2 className="text-sm font-medium text-ink">Pending claims</h2>
         <button
           type="button"
           onClick={() => setRefreshKey((k) => k + 1)}
-          className="text-xs text-zinc-400 hover:text-zinc-200"
+          className="text-xs text-ink-dim hover:text-ink"
         >
           Refresh
         </button>
@@ -192,7 +192,7 @@ export function ClaimsList({
         </div>
       )}
 
-      <p className="text-xs text-zinc-500">
+      <p className="text-xs text-ink-mute">
         Claiming auto-cranks if the buffer is short — you'll see a single
         confirmation, but the op runs both `crank_undelegations` and
         `claim_withdrawal` atomically.
