@@ -19,7 +19,7 @@ export const MAINNET: Network = {
   rpcUrl: "https://rpc.solenchain.io",
   explorerUrl: "https://api.solenchain.io",
   stsolenAddress:
-    "bee37513c713e55113115dda2ae41d1ddd67802d99610708ec289130c1c8edc5",
+    "42c227f9bd58acda8a08f1d274ba61603f08cf8f194fbdd96ad10ceb943c246b",
 };
 
 export const TESTNET: Network = {
